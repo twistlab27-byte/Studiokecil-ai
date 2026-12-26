@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="description" content="StudioKecil AI — 100% Gratis, Tanpa Langganan, Tanpa Paywall, Tanpa Watermark, dan Open-Source." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="StudioKecil AI" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2309090b'/%3E%3Crect x='8' y='8' width='176' height='176' rx='38' fill='none' stroke='%2310b981' stroke-opacity='0.5' stroke-width='4'/%3E%3Cpath d='M84 74L124 96L84 118V74Z' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22StudioKecil%20AI%22%2C%22short_name%22%3A%22StudioKecil%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2309090b%22%2C%22theme_color%22%3A%22%2309090b%22%7D" />
+  <title>StudioKecil AI — Studio Konten 100% Gratis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class'}</script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    html,body{background:#09090b;color:#f4f4f5;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+    .pb-safe{padding-bottom:max(.5rem,env(safe-area-inset-bottom))}
+    .pt-safe{padding-top:max(.5rem,env(safe-area-inset-top))}
+    .no-scrollbar::-webkit-scrollbar{display:none}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <div id="root">
+    <div class="min-h-screen flex flex-col items-center justify-center p-6 text-center gap-2">
+      <div class="w-9 h-9 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin"></div>
+      <p class="text-sm font-semibold">Memuat StudioKecil AI...</p>
+      <p class="text-xs text-zinc-500">100% Gratis — Tanpa Langganan, Tanpa Paywall, Tanpa Watermark, dan Open-Source</p>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+    window.__SK_THREE__ = { THREE, OrbitControls, GLTFLoader, EffectComposer, RenderPass, UnrealBloomPass, OutputPass };
+    window.dispatchEvent(new Event('sk-three-ready'));
+  </script>
+
+  <script type="text/babel" src="./data.js"></script>
+  <script type="text/babel" src="./viewport.js"></script>
+  <script type="text/babel" src="./app.js"></script>
+</body>
+</html>
